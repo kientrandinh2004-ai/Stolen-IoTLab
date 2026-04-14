@@ -1,0 +1,27 @@
+# PostgreSQL + RabbitMQ for local development (CMD scripts).
+# Run from this folder: docker compose -f docker-compose.local.yml up -d
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: iotlab-postgres-local
+    environment:
+      POSTGRES_DB: iotlab
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - iotlab_pg_data:/var/lib/postgresql/data
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: iotlab-rabbitmq-local
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+
+volumes:
+  iotlab_pg_data:

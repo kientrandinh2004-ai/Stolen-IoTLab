@@ -1,0 +1,34 @@
+Chay toan bo du an tren Windows CMD (Postgres local)
+=====================================================
+
+0) Dieu kien
+- Java 17
+- Node.js 18+
+- PostgreSQL local dang chay (db iotlab)
+- RabbitMQ local dang chay neu ban su dung queue
+
+1) Dat JAVA_HOME trong CMD hien tai (vi du)
+   set "JAVA_HOME=C:\Program Files\Java\jdk-17"
+   set "PATH=%JAVA_HOME%\bin;%PATH%"
+
+2) Chay tat ca backend (mo nhieu cua so CMD)
+   E:\IoT\IoTLab-WebApp-PTIT-BE\scripts\start-all-backend.cmd
+
+3) Chay ca backend + frontend
+   E:\IoT\IoTLab-WebApp-PTIT-BE\scripts\start-all-local.cmd
+
+4) Neu muon chay rieng tung service
+   E:\IoT\IoTLab-WebApp-PTIT-BE\scripts\start-eureka.cmd
+   E:\IoT\IoTLab-WebApp-PTIT-BE\scripts\start-user-service.cmd
+   E:\IoT\IoTLab-WebApp-PTIT-BE\scripts\start-storage-service.cmd
+   E:\IoT\IoTLab-WebApp-PTIT-BE\scripts\start-device-service.cmd
+   E:\IoT\IoTLab-WebApp-PTIT-BE\scripts\start-practice-service.cmd
+   E:\IoT\IoTLab-WebApp-PTIT-BE\scripts\start-notification-service.cmd
+   E:\IoT\IoTLab-WebApp-PTIT-BE\scripts\start-mqtt-service.cmd
+   E:\IoT\IoTLab-WebApp-PTIT-BE\scripts\start-api-gateway.cmd
+   E:\IoT\IoTLab-WebApp-PTIT-BE\scripts\start-frontend.cmd
+
+URL thuong dung
+- Eureka: http://localhost:8761
+- Gateway: http://localhost:8088
+- Frontend: http://localhost:4000
